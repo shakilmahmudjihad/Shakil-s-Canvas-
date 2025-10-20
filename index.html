@@ -1,0 +1,241 @@
+<!-- Project: Photography Portfolio (Portfolio + Bio + Blog)
+Structure:
+/
+  index.html        <-- Home + Portfolio + About + Contact (single-page) 
+  blog.html         <-- Blog listing + single post viewer
+  styles.css        <-- Styles
+  script.js         <-- Interactions (lightbox, menu, blog loader)
+  posts.js          <-- Demo blog posts (simple JS array)
+  /assets/
+    photo1.jpg
+    photo2.jpg
+    ...
+    avatar.jpg
+  README.md         <-- Instructions to run & deploy
+
+---------------------------------------------------------------
+INDEX (index.html)
+---------------------------------------------------------------
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shakil Ahmed — Photography</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Shakil's canvas</a>
+      <nav class="nav">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero --><section class="hero">
+  <div class="hero-inner container">
+    <h1>Shakil Ahmed</h1>
+    <p class="lead">Wildlife and street photographer. I chase light and odd moments.</p>
+    <a class="btn" href="#portfolio">See Portfolio</a>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio" class="section container">
+  <h2>Portfolio</h2>
+  <p class="muted">Click any image to open it. Replace images in /assets.</p>
+  <div class="gallery" id="gallery">
+    <!-- Gallery items: swap assets/photoX.jpg with your images -->
+    <img src="assets/photo1.jpg" alt="photo1" data-full="assets/photo1.jpg">
+    <img src="assets/photo2.jpg" alt="photo2" data-full="assets/photo2.jpg">
+    <img src="assets/photo3.jpg" alt="photo3" data-full="assets/photo3.jpg">
+    <img src="assets/photo4.jpg" alt="photo4" data-full="assets/photo4.jpg">
+    <img src="assets/photo5.jpg" alt="photo5" data-full="assets/photo5.jpg">
+    <img src="assets/photo6.jpg" alt="photo6" data-full="assets/photo6.jpg">
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section about container">
+  <div class="about-grid">
+    <img class="avatar" src="assets/avatar.jpg" alt="avatar">
+    <div>
+      <h2>About me</h2>
+      <p>I’m Shakil, a photographer based in Qatar. I focus on wildlife and street scenes. I use a mix of patience, fast lenses, and a stubborn attention to timing.</p>
+      <p>Gear: Camera model name, 24-70mm, 70-200mm, tripod. Available for assignments.</p>
+      <p><strong>Fun line:</strong> I prefer the light before sunrise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section contact container">
+  <h2>Contact</h2>
+  <p>Want to work together or ask about prints? Email me at <a href="mailto:you@example.com">you@example.com</a> or fill the form.</p>
+  <form id="contactForm">
+    <label>Full name <input type="text" name="name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Message <textarea name="message" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+
+  </main>  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Shakil Ahmed — <a href="blog.html">Blog</a> — <a href="#contact">Contact</a></div>
+  </footer>  <!-- Lightbox -->  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="close">✕</button>
+    <img class="lb-img" src="" alt="">
+    <div class="lb-caption"></div>
+  </div>  <script src="script.js"></script></body>
+</html>
+---
+
+STYLES (styles.css) - keep it simple and clean
+
+:root{--maxw:1100px;--accent:#222} *{box-sizing:border-box} body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.5;margin:0;color:#111} .container{max-width:var(--maxw);margin:0 auto;padding:0 18px} .site-header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20} .site-header .container{display:flex;align-items:center;justify-content:space-between;padding:12px 18px} .brand{font-weight:700;text-decoration:none;color:inherit} .nav a{margin-left:18px;text-decoration:none;color:#333} .menu-toggle{display:none;background:none;border:0;font-size:20px} .hero{height:60vh;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45)),url('assets/photo1.jpg') center/cover no-repeat;color:#fff;display:flex;align-items:center} .hero .hero-inner{padding:32px} .hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px} .lead{opacity:.95;margin:0 0 16px} .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#111;color:#fff;text-decoration:none} .section{padding:56px 0} .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px} .gallery img{width:100%;height:180px;object-fit:cover;border-radius:6px;cursor:pointer;display:block} .about-grid{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center} .avatar{width:160px;height:160px;object-fit:cover;border-radius:8px} .contact form{display:grid;gap:8px;max-width:560px} .contact input,.contact textarea{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px} .site-footer{padding:18px 0;text-align:center;color:#666;border-top:1px solid #eee} .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px} .lightbox .lb-img{max-width:90%;max-height:80vh;border-radius:6px} .lb-close{position:absolute;right:18px;top:18px;background:none;border:0;color:#fff;font-size:24px} @media(max-width:720px){.about-grid{grid-template-columns:1fr}.menu-toggle{display:block}.nav{display:none}}
+
+
+---
+
+SCRIPT (script.js)
+
+// Basic interactions: year, menu, lightbox, contact form document.getElementById('year').textContent = new Date().getFullYear();
+
+// Menu toggle for small screens const toggle = document.querySelector('.menu-toggle'); const nav = document.querySelector('.nav'); if(toggle){toggle.addEventListener('click', ()=>{nav.style.display = nav.style.display === 'block' ? '' : 'block'})}
+
+// Lightbox const gallery = document.getElementById('gallery'); const lightbox = document.getElementById('lightbox'); const lbImg = document.querySelector('.lb-img'); const lbClose = document.querySelector('.lb-close'); if(gallery){ gallery.addEventListener('click', e=>{ const img = e.target.closest('img'); if(!img) return; lbImg.src = img.dataset.full || img.src; lightbox.style.display = 'flex'; lightbox.setAttribute('aria-hidden','false'); }); } if(lbClose) lbClose.addEventListener('click', ()=>{lightbox.style.display='none';lightbox.setAttribute('aria-hidden','true')}); lightbox.addEventListener('click', e=>{if(e.target === lightbox) {lightbox.style.display='none';lightbox.setAttribute('aria-hidden','true')}});
+
+// Contact form simple handler (no backend) const contactForm = document.getElementById('contactForm'); if(contactForm){ contactForm.addEventListener('submit', e=>{ e.preventDefault(); alert('Thanks — your message was noted. Replace this with a backend or form service (Formspree, Netlify Forms).'); contactForm.reset(); }); }
+
+
+---
+
+BLOG files
+
+// posts.js - demo posts data (imported by blog.html) window.POSTS = [ {id: 'post-1', title: 'Morning Light at the Wetland', date: '2025-09-02', excerpt: 'A short walk before sunrise revealed unexpected colors.', content: '<p>I woke up early and...</p>'}, {id: 'post-2', title: 'Street Patterns — Dhaka', date: '2025-07-15', excerpt: 'Patterns form when people and city collide.', content: '<p>On a hot afternoon...</p>'} ];
+
+
+---
+
+BLOG PAGE (blog.html)
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog — Shakil Ahmed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Shakil Ahmed</a>
+      <nav class="nav">
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="index.html#about">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-label="menu">☰</button>
+    </div>
+  </header>  <main class="container section">
+    <h1>Blog</h1>
+    <div id="posts"></div>
+    <div id="post-view" style="display:none"></div>
+  </main>  <footer class="site-footer"><div class="container">© <span id="year2"></span> — Shakil Ahmed</div></footer>  <script src="posts.js"></script>  <script>
+    document.getElementById('year2').textContent = new Date().getFullYear();
+    const postsEl = document.getElementById('posts');
+    const viewEl = document.getElementById('post-view');
+    function showList(){ viewEl.style.display='none'; postsEl.style.display='block'; postsEl.innerHTML = '';
+      POSTS.forEach(p=>{
+        const div = document.createElement('div');
+        div.className = 'post-card';
+        div.innerHTML = `<h3>${p.title}</h3><small>${p.date}</small><p>${p.excerpt}</p><a href="#" data-id="${p.id}" class="read-more">Read</a>`;
+        postsEl.appendChild(div);
+      });
+    }
+    function showPost(id){ const p = POSTS.find(x=>x.id===id); if(!p) return; postsEl.style.display='none'; viewEl.style.display='block'; viewEl.innerHTML = `<a href='#' id='back'>&larr; Back</a><h2>${p.title}</h2><small>${p.date}</small>${p.content}`; document.getElementById('back').addEventListener('click',(e)=>{e.preventDefault(); showList();}); }
+    document.addEventListener('click', e=>{ if(e.target.matches('.read-more')){ e.preventDefault(); showPost(e.target.dataset.id); } });
+    showList();
+  </script></body>
+</html>
+---
+
+README.md (deployment + how to customize)
+
+Photography Portfolio - Quick Start
+
+1. Replace images
+
+Put your photos in /assets (photo1.jpg, photo2.jpg, etc.) and avatar.jpg.
+
+Keep filenames or update index.html accordingly.
+
+
+
+2. Preview locally
+
+Open index.html in a browser. For a better dev flow, install VS Code and the Live Server extension, then right-click index.html -> Open with Live Server.
+
+
+
+3. Deploy to GitHub Pages
+
+Create a new GitHub repo, commit these files.
+
+Push to GitHub.
+
+In repo Settings -> Pages -> choose branch 'main' and folder '/ (root)'. Your site will be live at https://<your-username>.github.io/<repo>
+
+
+
+4. Deploy to Netlify (recommended, easy)
+
+Create an account at netlify.com.
+
+Drag-and-drop the project folder to Sites -> New site from folder.
+
+Or connect your GitHub repo and Netlify will auto-deploy on push.
+
+
+
+5. Connected domain
+
+Buy a domain (Namecheap, Google Domains). Add it in Netlify or GitHub Pages settings.
+
+
+
+6. Forms and email
+
+The contact form in this demo is client-side only. For real messages use Formspree, Netlify Forms, or a small backend.
+
+
+
+7. Blogging
+
+This demo uses static posts in posts.js.
+
+For more posts consider writing markdown files and using a static site generator (Hugo, Jekyll) or a headless CMS.
+
+
+
+8. Next steps
+
+Add SEO meta tags, social preview images, and analytics (Plausible or Google Analytics).
+
+
+
+
+
+---
+
+End of demo
